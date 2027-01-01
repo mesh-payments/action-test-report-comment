@@ -1,6 +1,7 @@
 # Threat model: action-test-report-comment
 
-Last reviewed: 2026-12-29, at commit fcfeee2. It describes the intended boundary, not open weaknesses.
+Last reviewed: 2026-12-29, at commit fcfeee2. Releases updated 2027-01-01, for v1.1.1. It describes the intended
+boundary, not open weaknesses.
 
 ## What it is
 
@@ -19,7 +20,8 @@ workflows.
 | Action inputs | the author of the calling workflow | the calling repository's review |
 | Coverage and JUnit files | the code under test, so any author of a pull request in the calling repository | parsed as data, never executed |
 | CI on a pull request here | anyone on GitHub, through a fork | GitHub-hosted runner, read-only token, approval for first-time contributors |
-| Release on a push to `master` | whoever may merge | one approval, a required check |
+| Release on a push to `master` | whoever may merge | one approval by someone other than the last pusher, a required check, and a second approval by the `release` environment's reviewers before the release job starts |
+| Version tags `v*` | anyone with write access here | a tag ruleset: only a deploy key may create, move or delete them. The only such key belongs to the `release` environment, which accepts jobs from `master` only |
 
 ## What we protect
 
